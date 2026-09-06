@@ -41,7 +41,7 @@
       "description": "World's first mobile-native design studio using hardware sensors, biometrics, and sketch-to-digital AI for offline prototyping.",
       "offers": {
         "@type": "Offer",
-        "price": "0.00",
+        "price": "9.99",
         "priceCurrency": "USD"
       },
       "url": "https://tapframe.app/"
@@ -268,6 +268,95 @@
             border: 1px solid rgba(245, 158, 11, 0.2);
         }
 
+        /* Pricing & Comparison Section Styles */
+        .pricing-section {
+            max-width: 1100px;
+            margin: 5rem auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .comparison-table-wrapper {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow-x: auto;
+        }
+
+        table.comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 650px;
+        }
+
+        table.comparison-table th, 
+        table.comparison-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table.comparison-table th {
+            background-color: var(--surface-card);
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        table.comparison-table th:nth-child(2),
+        table.comparison-table td:nth-child(2) {
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        table.comparison-table th:nth-child(3),
+        table.comparison-table td:nth-child(3) {
+            text-align: center;
+            background-color: rgba(37, 99, 235, 0.05);
+            color: var(--cyan-accent);
+            font-weight: 600;
+        }
+
+        table.comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table.comparison-table td {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        table.comparison-table td:first-child {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .price-tag-callout {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .price-amount {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
         .audience-section {
             background-color: var(--surface);
             border-top: 1px solid var(--border);
@@ -398,7 +487,7 @@
         <p class="subtitle">Stop forcing desktop software onto a mobile screen. TapFrame is built from the ground up to use your phone's physical hardware, native biometrics, and offline AI to turn paper napkin sketches into interactive prototypes instantly.</p>
         <div class="cta-container">
             <a href="#download" class="cta-button">Download TapFrame Free</a>
-            <a href="#features" class="secondary-link">Explore Hardware Lab ↓</a>
+            <a href="#pricing" class="secondary-link">View Pro Tiers ↓</a>
         </div>
         <div class="trust-banner">
             100% Offline & Private &bull; No Account Required &bull; Zero Cloud Latency
@@ -449,6 +538,87 @@
         </div>
     </section>
 
+    <!-- Pricing & Comparison Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="pricing-header">
+            <h2>Free vs. Pro Tiers</h2>
+            <p>Start sketching for free, or unlock the full power of native mobile hardware with a single lifetime purchase.</p>
+        </div>
+
+        <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Free Tier</th>
+                        <th>TapFrame Pro (One-Time)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Project Limit</td>
+                        <td>Up to 3 Projects</td>
+                        <td>Unlimited Projects</td>
+                    </tr>
+                    <tr>
+                        <td>Canvas Themes</td>
+                        <td>Light & Dark Mode</td>
+                        <td>Light & Dark Mode</td>
+                    </tr>
+                    <tr>
+                        <td>Haptic Feedback</td>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>Fluid Stress Test</td>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>Real Image Picking</td>
+                        <td>Included</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>File Sharing</td>
+                        <td>Export .tf Files</td>
+                        <td>Export .tf Files</td>
+                    </tr>
+                    <tr>
+                        <td>Native Icon Suite</td>
+                        <td>Basic Set</td>
+                        <td>Full Material Library</td>
+                    </tr>
+                    <tr>
+                        <td>AI Vision</td>
+                        <td>None</td>
+                        <td>Camera-to-Canvas (Sketch Scanner)</td>
+                    </tr>
+                    <tr>
+                        <td>Developer Handoff</td>
+                        <td>None</td>
+                        <td>Export to Jetpack Compose Code</td>
+                    </tr>
+                    <tr>
+                        <td>Advanced Sensors</td>
+                        <td>None</td>
+                        <td>Sensor Lab (Shake/Tilt/Gravity)</td>
+                    </tr>
+                    <tr>
+                        <td>Project Templates</td>
+                        <td>Basic</td>
+                        <td>Premium UI Patterns</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="price-tag-callout">
+            Unlock TapFrame Pro for a simple local price of <span id="dynamicPrice" class="price-amount">$9.99 USD</span> (One-Time Lifetime Access).
+        </div>
+    </section>
+
     <section class="audience-section">
         <div class="audience-container">
             <h2>Built Specifically For Modern Creators</h2>
@@ -482,6 +652,38 @@
     <footer id="download">
         <p>&copy; 2026 TapFrame. All rights reserved. | <a href="privacy.html">Privacy Policy</a></p>
     </footer>
+
+    <!-- Geolocation & Dynamic Pricing Script -->
+    <script>
+        async function fetchUserLocationPrice() {
+            try {
+                // Using a fast free geo lookup API to check user's country code
+                let response = await fetch('https://ipapi.co/json/');
+                let data = await response.json();
+                let country = data.country_code;
+
+                let priceElement = document.getElementById('dynamicPrice');
+
+                if (country === 'GB') {
+                    priceElement.innerText = '£7.99 GBP';
+                } else if (['AT', 'BE', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PT', 'SK', 'SI', 'ES'].includes(country)) {
+                    priceElement.innerText = '€8.99 EUR';
+                } else if (country === 'CA') {
+                    priceElement.innerText = '$13.99 CAD';
+                } else if (country === 'AU') {
+                    priceElement.innerText = '$14.99 AUD';
+                } else {
+                    priceElement.innerText = '$9.99 USD';
+                }
+            } catch (e) {
+                // Fallback default if API is blocked or offline
+                document.getElementById('dynamicPrice').innerText = '$9.99 USD';
+            }
+        }
+
+        // Run on page load
+        fetchUserLocationPrice();
+    </script>
 
 </body>
 </html>
