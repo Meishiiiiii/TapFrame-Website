@@ -23,13 +23,6 @@
     <meta property="og:description" content="Use device sensors, biometrics, and AI sketch scanning to prototype mobile apps natively on your phone.">
     <meta property="og:image" content="https://tapframe.app/assets/og-image.png">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://tapframe.app/">
-    <meta name="twitter:title" content="TapFrame | Mobile App Prototyping on Android">
-    <meta name="twitter:description" content="The world’s first mobile-native design studio powered by hardware sensors and AI sketch scanning.">
-    <meta name="twitter:image" content="https://tapframe.app/assets/og-image.png">
-
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
@@ -50,16 +43,17 @@
 
     <style>
         :root {
-            --bg: #0F172A;
-            --surface: #1E293B;
-            --surface-card: #111827;
-            --primary: #2563EB;
-            --primary-hover: #1D4ED8;
+            --bg: #0B0F19;
+            --surface: #131D31;
+            --surface-card: #17223B;
+            --primary: #3B82F6;
+            --primary-hover: #2563EB;
             --accent: #F59E0B;
             --cyan-accent: #06B6D4;
             --text-main: #F8FAFC;
             --text-muted: #94A3B8;
-            --border: #334155;
+            --border: #1E293B;
+            --border-glow: rgba(59, 130, 246, 0.4);
         }
 
         * {
@@ -76,16 +70,34 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            overflow-x: hidden;
+            /* Atmospheric depth lighting effect */
+            background-image: 
+                radial-gradient(circle at 50% -20%, rgba(59, 130, 246, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 80% 40%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
         }
 
         nav {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(11, 15, 25, 0.85);
+        }
+
+        .nav-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
         }
 
         .logo {
@@ -110,34 +122,34 @@
 
         header {
             text-align: center;
-            padding: 6rem 1.5rem 4rem;
-            max-width: 900px;
-            margin: 0 auto;
+            padding: 7rem 0 5rem;
         }
 
         .eyebrow {
             display: inline-block;
-            background: rgba(37, 99, 235, 0.1);
+            background: rgba(59, 130, 246, 0.1);
             color: var(--cyan-accent);
-            padding: 0.35rem 1rem;
+            padding: 0.4rem 1.1rem;
             border-radius: 20px;
             font-size: 0.85rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             margin-bottom: 1.5rem;
-            border: 1px solid rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
         }
 
         h1 {
-            font-size: 3.25rem;
-            line-height: 1.15;
+            font-size: 3.5rem;
+            line-height: 1.12;
             margin-bottom: 1.5rem;
-            letter-spacing: -0.02em;
+            letter-spacing: -0.03em;
+            font-weight: 800;
         }
 
         h1 span {
-            background: linear-gradient(135deg, #3B82F6, var(--cyan-accent));
+            background: linear-gradient(135deg, #60A5FA, var(--cyan-accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -146,7 +158,7 @@
             font-size: 1.25rem;
             color: var(--text-muted);
             margin-bottom: 2.5rem;
-            max-width: 800px;
+            max-width: 780px;
             margin-left: auto;
             margin-right: auto;
         }
@@ -157,33 +169,34 @@
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.75rem;
         }
 
         .cta-button {
             display: inline-block;
             background-color: var(--primary);
             color: #FFFFFF;
-            padding: 0.9rem 2.5rem;
-            border-radius: 8px;
+            padding: 0.95rem 2.5rem;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
-            transition: background 0.2s ease, transform 0.1s ease;
-            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+            font-size: 1.05rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
         }
 
         .cta-button:hover {
             background-color: var(--primary-hover);
-            transform: translateY(-1px);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.6);
         }
 
         .secondary-link {
             color: var(--text-muted);
             text-decoration: none;
             font-weight: 500;
-            font-size: 1rem;
-            padding: 0.9rem 1.5rem;
+            font-size: 1.05rem;
+            padding: 0.95rem 1.5rem;
             transition: color 0.2s ease;
         }
 
@@ -194,26 +207,98 @@
         .trust-banner {
             font-size: 0.9rem;
             color: var(--text-muted);
-            letter-spacing: 0.02em;
+            letter-spacing: 0.03em;
+            opacity: 0.8;
         }
 
+        /* App Demo Showcase Section with Depth Layers */
+        .demo-showcase {
+            padding: 2rem 0 6rem;
+            text-align: center;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .phone-mockup {
+            background: linear-gradient(145deg, #1A2642, #10182B);
+            border: 2px solid var(--border);
+            border-radius: 32px;
+            padding: 1.25rem;
+            /* Multi-layered shadow to create floating physical depth */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 
+                        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.4s ease;
+        }
+
+        .phone-mockup:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: var(--primary);
+            box-shadow: 0 35px 60px -15px rgba(59, 130, 246, 0.25), 
+                        0 0 0 1px rgba(59, 130, 246, 0.3) inset;
+        }
+
+        .phone-screen {
+            background-color: #0B0F19;
+            border-radius: 20px;
+            height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed rgba(148, 163, 184, 0.3);
+            position: relative;
+            overflow: hidden;
+            padding: 1.5rem;
+        }
+
+        .screen-placeholder-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 2;
+        }
+
+        .screen-placeholder-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .mockup-caption {
+            margin-top: 1.25rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .mockup-subcaption {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Features Section */
         .features-section {
-            max-width: 1200px;
-            margin: 5rem auto;
-            padding: 0 1.5rem;
-            width: 100%;
+            padding: 5rem 0;
+            border-top: 1px solid rgba(30, 41, 59, 0.4);
         }
 
         .section-title-wrapper {
             text-align: center;
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto 4rem;
         }
 
         .section-title-wrapper h2 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.02em;
+            font-weight: 700;
         }
 
         .section-title-wrapper p {
@@ -232,58 +317,62 @@
             padding: 2.5rem;
             border-radius: 16px;
             border: 1px solid var(--border);
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            /* Layered shadow depth for cards */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .card:hover {
-            border-color: var(--primary);
-            transform: translateY(-3px);
+            border-color: var(--border-glow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.1);
+            transform: translateY(-5px);
         }
 
         .card-icon {
-            font-size: 2.5rem;
+            font-size: 2.25rem;
             margin-bottom: 1.25rem;
         }
 
         .card h3 {
             margin-bottom: 0.75rem;
             color: var(--text-main);
-            font-size: 1.35rem;
+            font-size: 1.3rem;
+            font-weight: 600;
         }
 
         .card p {
             color: var(--text-muted);
             font-size: 0.95rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
         }
 
         .seo-angle-tag {
             display: inline-block;
             background: rgba(245, 158, 11, 0.1);
             color: var(--accent);
-            padding: 0.25rem 0.75rem;
+            padding: 0.3rem 0.8rem;
             border-radius: 6px;
             font-size: 0.75rem;
             font-weight: 600;
             border: 1px solid rgba(245, 158, 11, 0.2);
+            letter-spacing: 0.03em;
         }
 
         /* Pricing & Comparison Section Styles */
         .pricing-section {
-            max-width: 1100px;
-            margin: 5rem auto;
-            padding: 0 1.5rem;
-            width: 100%;
+            padding: 5rem 0;
+            border-top: 1px solid rgba(30, 41, 59, 0.4);
         }
 
         .pricing-header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 3.5rem;
         }
 
         .pricing-header h2 {
             font-size: 2.5rem;
             margin-bottom: 1rem;
+            font-weight: 700;
         }
 
         .pricing-header p {
@@ -296,6 +385,7 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow-x: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
         table.comparison-table {
@@ -307,14 +397,15 @@
 
         table.comparison-table th, 
         table.comparison-table td {
-            padding: 1.25rem 1.5rem;
+            padding: 1.25rem 1.75rem;
             border-bottom: 1px solid var(--border);
         }
 
         table.comparison-table th {
             background-color: var(--surface-card);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: var(--text-main);
+            font-weight: 600;
         }
 
         table.comparison-table th:nth-child(2),
@@ -326,7 +417,7 @@
         table.comparison-table th:nth-child(3),
         table.comparison-table td:nth-child(3) {
             text-align: center;
-            background-color: rgba(37, 99, 235, 0.05);
+            background-color: rgba(59, 130, 246, 0.06);
             color: var(--cyan-accent);
             font-weight: 600;
         }
@@ -347,9 +438,17 @@
 
         .price-tag-callout {
             text-align: center;
-            margin-top: 2rem;
-            font-size: 1.1rem;
+            margin-top: 2.5rem;
+            font-size: 1.15rem;
             color: var(--text-main);
+            background-color: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         }
 
         .price-amount {
@@ -359,40 +458,44 @@
 
         .audience-section {
             background-color: var(--surface);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 5rem 1.5rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.4);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.4);
+            padding: 6rem 0;
             margin: 3rem 0;
-        }
-
-        .audience-container {
-            max-width: 1100px;
-            margin: 0 auto;
+            box-shadow: inset 0 20px 30px -10px rgba(0,0,0,0.4);
         }
 
         .audience-container h2 {
             font-size: 2.25rem;
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 3.5rem;
+            font-weight: 700;
         }
 
         .audience-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
 
         .audience-card {
             background-color: var(--surface-card);
-            padding: 2rem;
-            border-radius: 12px;
+            padding: 2.25rem;
+            border-radius: 14px;
             border: 1px solid var(--border);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-3px);
         }
 
         .audience-card h4 {
             color: var(--cyan-accent);
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             margin-bottom: 0.75rem;
+            font-weight: 600;
         }
 
         .audience-card p {
@@ -401,21 +504,20 @@
         }
 
         .socials-section {
-            max-width: 800px;
-            margin: 4rem auto;
-            padding: 0 1.5rem;
-            width: 100%;
+            padding: 5rem 0;
             text-align: center;
         }
 
         .socials-section h2 {
-            font-size: 1.75rem;
+            font-size: 2rem;
             margin-bottom: 1rem;
+            font-weight: 700;
         }
 
         .socials-section p {
             color: var(--text-muted);
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
         }
 
         .social-links {
@@ -429,26 +531,29 @@
             background-color: var(--surface);
             border: 1px solid var(--border);
             color: var(--text-main);
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
+            padding: 0.85rem 1.75rem;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
-            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.25s ease;
         }
 
         .social-pill:hover {
             border-color: var(--primary);
-            background-color: rgba(37, 99, 235, 0.05);
-            transform: translateY(-2px);
+            background-color: rgba(59, 130, 246, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
         }
 
         footer {
             margin-top: auto;
-            padding: 2.5rem 2rem;
+            padding: 3rem 0;
             text-align: center;
-            border-top: 1px solid var(--border);
+            border-top: 1px solid rgba(30, 41, 59, 0.4);
             color: var(--text-muted);
             font-size: 0.9rem;
+            background-color: rgba(11, 15, 25, 0.5);
         }
 
         footer a {
@@ -463,38 +568,88 @@
 </head>
 <body>
 
+    <!-- Navbar Container -->
     <nav>
-        <a href="index.html" class="logo">
-            <!-- Custom SVG Logo -->
-            <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-              <rect width="512" height="512" rx="112" fill="#0D1117"/>
-              <rect x="140" y="120" width="232" height="272" rx="20" fill="#161B22" stroke="#30363D" stroke-width="6"/>
-              <line x1="170" y1="240" x2="340" y2="240" stroke="#30363D" stroke-width="6" stroke-linecap="round"/>
-              <line x1="170" y1="280" x2="280" y2="280" stroke="#30363D" stroke-width="6" stroke-linecap="round"/>
-              <rect x="120" y="140" width="272" height="64" rx="16" fill="#2563EB" fill-opacity="0.9"/>
-              <circle cx="152" cy="172" r="8" fill="#93C5FD"/>
-              <rect x="172" y="166" width="70" height="12" rx="6" fill="#BFDBFE"/>
-              <rect x="224" y="216" width="64" height="176" rx="16" fill="#3B82F6" fill-opacity="0.95"/>
-              <circle cx="256" cy="344" r="16" fill="#F59E0B"/>
-            </svg>
-            Tap<span>Frame</span>
-        </a>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                  <rect width="512" height="512" rx="112" fill="#0D1117"/>
+                  <rect x="140" y="120" width="232" height="272" rx="20" fill="#161B22" stroke="#30363D" stroke-width="6"/>
+                  <line x1="170" y1="240" x2="340" y2="240" stroke="#30363D" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="170" y1="280" x2="280" y2="280" stroke="#30363D" stroke-width="6" stroke-linecap="round"/>
+                  <rect x="120" y="140" width="272" height="64" rx="16" fill="#2563EB" fill-opacity="0.9"/>
+                  <circle cx="152" cy="172" r="8" fill="#93C5FD"/>
+                  <rect x="172" y="166" width="70" height="12" rx="6" fill="#BFDBFE"/>
+                  <rect x="224" y="216" width="64" height="176" rx="16" fill="#3B82F6" fill-opacity="0.95"/>
+                  <circle cx="256" cy="344" r="16" fill="#F59E0B"/>
+                </svg>
+                Tap<span>Frame</span>
+            </a>
+        </div>
     </nav>
 
-    <header>
+    <!-- Header Container -->
+    <header class="container">
         <div class="eyebrow">The World’s First Mobile-Native Design Studio</div>
         <h1>Build, Test, and Feel Your App Ideas <span>Right from Your Pocket</span></h1>
         <p class="subtitle">Stop forcing desktop software onto a mobile screen. TapFrame is built from the ground up to use your phone's physical hardware, native biometrics, and offline AI to turn paper napkin sketches into interactive prototypes instantly.</p>
         <div class="cta-container">
             <a href="#download" class="cta-button">Download TapFrame Free</a>
-            <a href="#pricing" class="secondary-link">View Pro Tiers ↓</a>
+            <a href="#features" class="secondary-link">Explore Hardware Lab ↓</a>
         </div>
         <div class="trust-banner">
             100% Offline & Private &bull; No Account Required &bull; Zero Cloud Latency
         </div>
     </header>
 
-    <section id="features" class="features-section">
+    <!-- App Demo / Placeholder Mockup Section -->
+    <section class="demo-showcase container">
+        <div class="section-title-wrapper" style="margin-bottom: 2rem;">
+            <h2>See TapFrame in Action</h2>
+            <p>Designed natively for mobile screens, touch-gestures, and offline control.</p>
+        </div>
+        
+        <div class="demo-grid">
+            <!-- Mockup Card 1 -->
+            <div>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-placeholder-icon">📱</div>
+                        <span class="screen-placeholder-text">Placeholder: Add Canvas Editor Screenshot Here</span>
+                    </div>
+                </div>
+                <div class="mockup-caption">Touch-Optimized Canvas</div>
+                <div class="mockup-subcaption">Fluid layouts with 0.0 to 1.0 relative coordinates</div>
+            </div>
+
+            <!-- Mockup Card 2 -->
+            <div>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-placeholder-icon">👁️</div>
+                        <span class="screen-placeholder-text">Placeholder: Add AI Sketch Scanner Screenshot Here</span>
+                    </div>
+                </div>
+                <div class="mockup-caption">Camera-to-Canvas AI</div>
+                <div class="mockup-subcaption">Instantly vectorize paper sketches into editable layers</div>
+            </div>
+
+            <!-- Mockup Card 3 -->
+            <div>
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="screen-placeholder-icon">🔬</div>
+                        <span class="screen-placeholder-text">Placeholder: Add Hardware Sensor Lab Screenshot Here</span>
+                    </div>
+                </div>
+                <div class="mockup-caption">Hardware Sensor Lab</div>
+                <div class="mockup-subcaption">Test native tilt, shake, and biometric prompts</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section Container -->
+    <section id="features" class="features-section container">
         <div class="section-title-wrapper">
             <h2>The Native Design & Prototyping Moat</h2>
             <p>Traditional tools are desktop apps shrunk down for mobile. TapFrame leverages your device's actual physical architecture.</p>
@@ -538,8 +693,8 @@
         </div>
     </section>
 
-    <!-- Pricing & Comparison Section -->
-    <section id="pricing" class="pricing-section">
+    <!-- Pricing & Comparison Section Container -->
+    <section id="pricing" class="pricing-section container">
         <div class="pricing-header">
             <h2>Free vs. Pro Tiers</h2>
             <p>Start sketching for free, or unlock the full power of native mobile hardware with a single lifetime purchase.</p>
@@ -619,8 +774,9 @@
         </div>
     </section>
 
+    <!-- Audience Section Container -->
     <section class="audience-section">
-        <div class="audience-container">
+        <div class="container audience-container">
             <h2>Built Specifically For Modern Creators</h2>
             <div class="audience-grid">
                 <div class="audience-card">
@@ -639,7 +795,8 @@
         </div>
     </section>
 
-    <section class="socials-section">
+    <!-- Socials Section Container -->
+    <section class="socials-section container">
         <h2>Join the Community</h2>
         <p>Connect with other mobile creators, share feedback, and track updates on your favorite platforms.</p>
         <div class="social-links">
@@ -649,15 +806,17 @@
         </div>
     </section>
 
+    <!-- Footer Container -->
     <footer id="download">
-        <p>&copy; 2026 TapFrame. All rights reserved. | <a href="privacy.html">Privacy Policy</a></p>
+        <div class="container">
+            <p>&copy; 2026 TapFrame. All rights reserved. | <a href="privacy.html">Privacy Policy</a></p>
+        </div>
     </footer>
 
     <!-- Geolocation & Dynamic Pricing Script -->
     <script>
         async function fetchUserLocationPrice() {
             try {
-                // Using a fast free geo lookup API to check user's country code
                 let response = await fetch('https://ipapi.co/json/');
                 let data = await response.json();
                 let country = data.country_code;
@@ -676,12 +835,10 @@
                     priceElement.innerText = '$9.99 USD';
                 }
             } catch (e) {
-                // Fallback default if API is blocked or offline
                 document.getElementById('dynamicPrice').innerText = '$9.99 USD';
             }
         }
 
-        // Run on page load
         fetchUserLocationPrice();
     </script>
 
