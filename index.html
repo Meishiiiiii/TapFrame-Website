@@ -83,7 +83,6 @@
             padding: 0 1.5rem;
         }
 
-        /* Standard static top navigation */
         nav {
             display: flex;
             justify-content: space-between;
@@ -207,7 +206,7 @@
             opacity: 0.8;
         }
 
-        /* App Demo Showcase Section with Depth Layers */
+        /* App Demo Showcase Section */
         .demo-showcase {
             padding: 2rem 0 6rem;
             text-align: center;
@@ -352,6 +351,62 @@
             letter-spacing: 0.03em;
         }
 
+        /* Developer Code Handoff Section */
+        .handoff-section {
+            padding: 5rem 0;
+            border-top: 1px solid rgba(30, 41, 59, 0.4);
+        }
+
+        .code-window {
+            background-color: #090D16;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .code-header {
+            background-color: var(--surface-card);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background-color: #EF4444; }
+        .dot-yellow { background-color: #F59E0B; }
+        .dot-green { background-color: #10B981; }
+
+        .code-title {
+            margin-left: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        .code-body {
+            padding: 1.5rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #93C5FD;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .code-keyword { color: #F472B6; }
+        .code-function { color: #60A5FA; }
+        .code-string { color: #34D399; }
+
         /* Pricing & Comparison Section Styles */
         .pricing-section {
             padding: 5rem 0;
@@ -450,13 +505,104 @@
             font-weight: 700;
         }
 
-        .audience-section {
+        /* FAQ Section */
+        .faq-section {
+            padding: 5rem 0;
+            border-top: 1px solid rgba(30, 41, 59, 0.4);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-card {
+            background-color: var(--surface);
+            padding: 2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .faq-card h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .faq-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Early Access / Changelog Newsletter Section */
+        .newsletter-section {
             background-color: var(--surface);
             border-top: 1px solid rgba(30, 41, 59, 0.4);
             border-bottom: 1px solid rgba(30, 41, 59, 0.4);
-            padding: 6rem 0;
-            margin: 3rem 0;
-            box-shadow: inset 0 20px 30px -10px rgba(0,0,0,0.4);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .newsletter-box {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-box h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .newsletter-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-input {
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            padding: 0.85rem 1.25rem;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .newsletter-button {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.85rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .newsletter-button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .audience-section {
+            padding: 5rem 0;
         }
 
         .audience-container h2 {
@@ -478,11 +624,6 @@
             border-radius: 14px;
             border: 1px solid var(--border);
             box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease;
-        }
-
-        .audience-card:hover {
-            transform: translateY(-3px);
         }
 
         .audience-card h4 {
@@ -685,6 +826,34 @@
         </div>
     </section>
 
+    <!-- Developer Handoff Code Preview Section -->
+    <section class="handoff-section container">
+        <div class="section-title-wrapper">
+            <h2>Instant Developer Handoff</h2>
+            <p>Skip manual translation specs. Pro users can export screens directly into clean Jetpack Compose code structure.</p>
+        </div>
+        
+        <div class="code-window">
+            <div class="code-header">
+                <div class="code-dot dot-red"></div>
+                <div class="code-dot dot-yellow"></div>
+                <div class="code-dot dot-green"></div>
+                <div class="code-title">TapFrameExport.kt</div>
+            </div>
+            <div class="code-body">
+<span class="code-keyword">@Composable</span><br>
+<span class="code-keyword">fun</span> <span class="code-function">TapFrameGeneratedScreen</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Column(<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;modifier = Modifier.fillMaxSize(),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;verticalArrangement = Arrangement.Center<br>
+&nbsp;&nbsp;&nbsp;&nbsp;) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Text(<span class="code-string">"Prototyping Natively on Android"</span>)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+}
+            </div>
+        </div>
+    </section>
+
     <!-- Pricing & Comparison Section Container -->
     <section id="pricing" class="pricing-section container">
         <div class="pricing-header">
@@ -766,24 +935,61 @@
         </div>
     </section>
 
-    <!-- Audience Section Container -->
-    <section class="audience-section">
-        <div class="container audience-container">
-            <h2>Built Specifically For Modern Creators</h2>
-            <div class="audience-grid">
-                <div class="audience-card">
-                    <h4>🎨 Product Designers</h4>
-                    <p>Want to physically "feel" design flow options in their hand before moving to heavy desktop tools like Figma or Adobe XD.</p>
-                </div>
-                <div class="audience-card">
-                    <h4>💻 Mobile Developers</h4>
-                    <p>Need to quickly sketch a logic flow, layout structure, or sensor behavior handler without cracking open a laptop.</p>
-                </div>
-                <div class="audience-card">
-                    <h4>🚀 Founders & Entrepreneurs</h4>
-                    <p>Need to rapidly digitize a napkin idea on-the-go to pitch investors, validate flows, or align with team members.</p>
-                </div>
+    <!-- FAQ Section -->
+    <section class="faq-section container">
+        <div class="section-title-wrapper">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about switching to a mobile-native design workflow.</p>
+        </div>
+
+        <div class="faq-grid">
+            <div class="faq-card">
+                <h4>How is TapFrame different from Figma?</h4>
+                <p>Figma is a desktop-first tool shrunk down for browsers. TapFrame is built from the ground up for mobile devices, enabling you to use actual device sensors, biometrics, and offline capabilities.</p>
             </div>
+            <div class="faq-card">
+                <h4>Does TapFrame require an internet connection?</h4>
+                <p>No! TapFrame is 100% local-first and offline. Your database, projects, and AI sketch scanning run entirely on your device with zero cloud sync overhead.</p>
+            </div>
+            <div class="faq-card">
+                <h4>Is the Pro version a subscription?</h4>
+                <p>No subscriptions. TapFrame Pro is a single one-time lifetime purchase customized to your local currency region.</p>
+            </div>
+            <div class="faq-card">
+                <h4>Can I export code for developers?</h4>
+                <p>Yes! Pro users can instantly export their layout structures directly into Jetpack Compose code snippets for seamless handoffs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Section Container -->
+    <section class="audience-section container">
+        <h2>Built Specifically For Modern Creators</h2>
+        <div class="audience-grid">
+            <div class="audience-card">
+                <h4>🎨 Product Designers</h4>
+                <p>Want to physically "feel" design flow options in their hand before moving to heavy desktop tools like Figma or Adobe XD.</p>
+            </div>
+            <div class="audience-card">
+                <h4>💻 Mobile Developers</h4>
+                <p>Need to quickly sketch a logic flow, layout structure, or sensor behavior handler without cracking open a laptop.</p>
+            </div>
+            <div class="audience-card">
+                <h4>🚀 Founders & Entrepreneurs</h4>
+                <p>Need to rapidly digitize a napkin idea on-the-go to pitch investors, validate flows, or align with team members.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Early Access & Changelog Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container newsletter-box">
+            <h2>Stay Updated on Release Notes</h2>
+            <p>Drop your email to get early access alerts, beta feature rollouts, and changelog updates.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thanks for subscribing to TapFrame updates!');">
+                <input type="email" placeholder="Enter your email address..." class="newsletter-input" required>
+                <button type="submit" class="newsletter-button">Get Updates</button>
+            </form>
         </div>
     </section>
 
